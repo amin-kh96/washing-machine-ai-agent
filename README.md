@@ -1,5 +1,5 @@
 🧠 Project Overview
-Modern AI assistants typically require massive computing power and cloud APIs. This project proves that an embedded device can run a fully capable, hallucination-free AI by combining a tiny language model (135M parameters) with dynamic Context Injection.
+Modern AI assistants typically require massive computing power and cloud APIs. This project proves that an embedded device can run a fully capable, far more reliable AI by combining a tiny language model (135M parameters) with dynamic Context Injection.
 
 Key Achievements:
 
@@ -35,7 +35,7 @@ Retrieval: A Python script dynamically parses the user's prompt for keywords (e.
 
 Augmentation: The extracted facts are injected into the model's system prompt.
 
-Result: The model achieved 100% factual accuracy, seamlessly combining its conversational training with the hardcoded JSON facts.
+Result: answer faithfulness rose from 0.004 (fine-tuning only) to 0.304 with context injection, while keeping the assistant's conversational style.
 
 Phase 3: Edge Optimization (GGUF)
 Standard Python transformers libraries are too heavy for an embedded ARM processor. The model and adapter were merged and quantized into a highly efficient GGUF format to be run via llama.cpp natively on the STM32 OpenSTLinux environment.
@@ -44,8 +44,6 @@ Standard Python transformers libraries are too heavy for an embedded ARM process
 test_agent.py: The main testing script for PC validation, demonstrating the RAG / Context Injection pipeline.
 
 washing_manual.json: The local database containing factual washing machine cycles and parameters.
-
-merge_model.py: Utility script to fuse the base model and fine-tuned adapter into a single checkpoint for GGUF conversion.
 
 (Ignored by Git): Dataset files, raw model weights, and .gguf binaries
 
